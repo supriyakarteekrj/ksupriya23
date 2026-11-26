@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fresh, feel-good food made with love at The Cozy Kitchen.">
+  <title>The Cozy Kitchen | Fresh food, good moods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="The Cozy Kitchen home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>The Cozy Kitchen<small>FRESH FOOD, GOOD MOODS</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cart" href="#your-order">Your order <span id="cart-count" class="cart-count">0</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content container">
+        <div class="hero-copy">
+          <span class="eyebrow"><span aria-hidden="true">✦</span> GOOD FOOD, MADE WITH LOVE</span>
+          <h1>A little joy<br>on <span>every plate.</span></h1>
+          <p>Fresh ingredients, comforting flavours, and a seat at our table just for you.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Explore our menu <span aria-hidden="true">→</span></a>
+            <span class="hero-note"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><br>Loved by our neighbours</span>
+          </div>
+          <div class="hero-perks">
+            <span><span aria-hidden="true">🥬</span> Fresh every day</span>
+            <span><span aria-hidden="true">♡</span> Made with care</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85"
+            alt="A colourful fresh salad served in a bowl"
+            fetchpriority="high">
+          <div class="hero-sticker"><span>100%</span><br>feel-good<br>food</div>
+          <div class="hero-caption"><span class="caption-dot"></span> A fresh favourite <strong>made today</strong></div>
+        </div>
+      </div>
+      <div class="hero-scribble" aria-hidden="true">♡</div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MADE FRESH, JUST FOR YOU</span>
+            <h2>Something <span>delicious</span></h2>
+            <p>Find your new favourite, made with ingredients we feel good about.</p>
+          </div>
+          <div class="menu-search">
+            <label class="sr-only" for="food-search">Search the menu</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="food-search" type="search" placeholder="Search the menu...">
+          </div>
+        </div>
+
+        <div class="menu-layout">
+          <div class="menu-main">
+            <div class="filter-row" role="group" aria-label="Filter menu by category">
+              <button class="filter-button active" type="button" data-category="All" aria-pressed="true">Everything <span>✦</span></button>
+              <button class="filter-button" type="button" data-category="Veg" aria-pressed="false">🥬 Veg</button>
+              <button class="filter-button" type="button" data-category="Non-Veg" aria-pressed="false">🍗 Non-veg</button>
+              <button class="filter-button" type="button" data-category="Desserts" aria-pressed="false">🍰 Desserts</button>
+              <button class="filter-button wishlist-filter" id="wishlist-filter" type="button" aria-pressed="false">♡ Favourites <span id="wishlist-count">0</span></button>
+            </div>
+            <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+            <p class="empty-state" id="empty-state" hidden>No dishes found. Try another search or category.</p>
+          </div>
+
+          <aside class="order-card" id="your-order" aria-labelledby="order-title">
+            <div class="order-card-heading">
+              <span class="order-icon" aria-hidden="true">🛍️</span>
+              <div><h3 id="order-title">Your little basket</h3><p id="order-item-label">A good choice starts here</p></div>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <p class="cart-empty">Your basket is waiting for something lovely.</p>
+            </div>
+            <div class="promo-box">
+              <label for="promo-code">Have a little treat?</label>
+              <div class="promo-input-row">
+                <input id="promo-code" type="text" placeholder="Try WARM10" autocomplete="off">
+                <button id="apply-promo" type="button">Apply</button>
+              </div>
+              <p class="promo-message" id="promo-message" aria-live="polite"></p>
+            </div>
+            <div class="order-totals">
+              <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+              <div id="discount-row" class="discount-row" hidden><span>WARM10 discount</span><span id="discount-amount">−₹0</span></div>
+              <div class="total-row"><strong>Total</strong><strong id="total">₹0</strong></div>
+            </div>
+            <a class="button button-dark checkout-button" href="#contact">Continue to order <span aria-hidden="true">→</span></a>
+            <p class="cart-footnote">A little happiness, delivered fresh.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="container about-layout">
+        <div class="about-image-wrap">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85" alt="A chef preparing a fresh meal in a warm kitchen" loading="lazy">
+          <div class="about-note"><span>Since</span><strong>2018</strong><span>cooking with<br>a little extra love</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A LITTLE ABOUT OUR TABLE</span>
+          <h2>Food tastes better<br>when it feels like <span>home.</span></h2>
+          <p>We started The Cozy Kitchen with one simple idea: everyday food should feel special. So we work with fresh, seasonal ingredients and cook every order with the same care we'd give a friend.</p>
+          <p>Whether you're stopping by for a quick lunch or sharing dessert with someone you love, there's always room for you here.</p>
+          <div class="about-values">
+            <div><span class="value-icon">✿</span><span><strong>Thoughtful ingredients</strong><small>Fresh, local when we can</small></span></div>
+            <div><span class="value-icon">♡</span><span><strong>Made with heart</strong><small>Good food, no fuss</small></span></div>
+          </div>
+          <a class="text-link" href="#contact">Come say hello <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <span class="eyebrow">WE'D LOVE TO HEAR FROM YOU</span>
+          <h2>Let's make it<br>a <span>good meal.</span></h2>
+          <p>Place an order, ask us a question, or just say hi. We’re always happy to chat.</p>
+          <div class="contact-details">
+            <div><span class="detail-icon">⌖</span><span><strong>Find our little kitchen</strong><small>24 Market Street, Your City</small></span></div>
+            <div><span class="detail-icon">◷</span><span><strong>Come by anytime</strong><small>Mon–Sun · 11:00 am – 10:00 pm</small></span></div>
+            <div><span class="detail-icon">✆</span><span><strong>Give us a ring</strong><small>+91 98765 43210</small></span></div>
+          </div>
+        </div>
+        <form class="contact-form" id="order-form">
+          <h3>Send a little note</h3>
+          <p>Fill in your details and we'll get back to you soon.</p>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="customer-name">Your name</label>
+              <input id="customer-name" name="name" type="text" placeholder="e.g. Jamie Parker" required minlength="2">
+            </div>
+            <div class="form-field">
+              <label for="customer-phone">Phone number</label>
+              <input id="customer-phone" name="phone" type="tel" placeholder="+91 98765 43210" required pattern="[\d+\(\)\s\-]{8,18}" title="Enter a phone number with 8 to 18 digits or phone characters.">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="customer-email">Email address</label>
+            <input id="customer-email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-field">
+            <label for="customer-message">Your message <span>(optional)</span></label>
+            <textarea id="customer-message" name="message" rows="3" placeholder="Anything we should know about your order?"></textarea>
+          </div>
+          <button class="button button-primary submit-button" type="submit">Send my order request <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span>The Cozy Kitchen<small>FRESH FOOD, GOOD MOODS</small></span></a>
+      <p>Made with love, served with a smile. <span aria-hidden="true">♡</span></p>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© 2025 The Cozy Kitchen</span><span>Good food brings us together.</span></div>
+  </footer>
+</body>
+</html>
